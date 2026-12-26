@@ -1,0 +1,6 @@
+{
+  "name": "SILANG NGAKAK",
+  "description": "Game party TTS mini tebak gambar plesetan berbahasa Indonesia dengan AI Host kocak, vote ngakak, dan reaksi emoji live.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

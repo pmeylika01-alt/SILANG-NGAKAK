@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-cream: #FFF9EC;
+  --color-ink: #1E293B;
+  --color-sunny: #FFB703;
+  --color-skyfun: #00B4D8;
+  --color-coral: #FF5D8F;
+  --color-mint: #2EC4B6;
+  --color-fresh: #38B000;
+  --color-star: #9B5DE5;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FFF9EC;
+    color: #1E293B;
+    font-family: var(--font-sans);
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.bg-confetti-dots {
+  background-color: #FFF9EC;
+  background-image:
+    radial-gradient(rgba(255, 183, 3, 0.22) 2px, transparent 2px),
+    radial-gradient(rgba(0, 180, 216, 0.16) 2px, transparent 2px),
+    radial-gradient(rgba(255, 93, 143, 0.14) 2px, transparent 2px);
+  background-size: 42px 42px, 56px 56px, 68px 68px;
+  background-position: 0 0, 18px 24px, 34px 10px;
+}
+
+.neo-card {
+  background-color: #FFFFFF;
+  border: 2.5px solid #1E293B;
+  box-shadow: 0 5px 0 #1E293B;
+  border-radius: 1.25rem;
+}
+
+.neo-btn {
+  border: 2.5px solid #1E293B;
+  box-shadow: 0 4px 0 #1E293B;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neo-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #1E293B;
+}
+
+.neo-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1E293B;
+}
+
+.neo-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.comic-halftone {
+  background-image: radial-gradient(rgba(30, 41, 59, 0.08) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+@keyframes cell-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cell-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes float-reaction {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.75) rotate(-8deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-48px) translateX(12px) scale(1.1) rotate(6deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-190px) translateX(-16px) scale(1.05) rotate(-5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-340px) translateX(14px) scale(0.9) rotate(8deg);
+  }
+}
+
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+.animate-cell-pop {
+  animation: cell-pop 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-cell-shake {
+  animation: cell-shake 320ms ease-in-out;
+}
+
+.animate-float-reaction {
+  animation: float-reaction 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gentle-bob {
+  animation: gentle-bob 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cell-pop,
+  .animate-cell-shake,
+  .animate-float-reaction,
+  .animate-gentle-bob {
+    animation: none !important;
+  }
+  .neo-btn {
+    transition: none !important;
+  }
+}
